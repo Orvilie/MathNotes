@@ -1,0 +1,44 @@
+[
+  {
+    "objectID": "math-analysis/index.html",
+    "href": "math-analysis/index.html",
+    "title": "Math",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Math",
+    "section": "",
+    "text": "This is a Quarto website.\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "math-analysis/definition_of_real_number.html",
+    "href": "math-analysis/definition_of_real_number.html",
+    "title": "Mathematics Lecture Notes",
+    "section": "",
+    "text": "定义 1.1 (戴德金分割)\n实数可以通过 Dedekind 分割 (Dedekind cut) 或 Cauchy 列 来定义。"
+  },
+  {
+    "objectID": "math-analysis/lecture1_real_number.html",
+    "href": "math-analysis/lecture1_real_number.html",
+    "title": "Mathematics Lecture Notes",
+    "section": "",
+    "text": "实数有多种定义方式，在此之前，我们假设已经学习过有理数，并且在有理数集上定义了我们所熟知的序关系以及四则运算.\n\n\n\nDefinition 1 (戴德金分割)  \\(A \\subseteq \\mathbb{Q}\\)，若集合\\(A\\)满足:\n\n\\(A \\neq \\emptyset\\) 并且 \\(A \\neq \\mathbb{Q}\\)\n\\(\\forall a \\in A, \\forall b \\in \\mathbb{Q}-A\\),均有 \\(a&lt;b\\)\n\\(\\forall a \\in A\\),\\(\\exists c \\in A\\),使得 \\(a&lt;c\\)\n\n则称满足以上三个条件的有理数子集\\(A\\)为\\(\\mathbb{Q}\\)的一个分割. 将\\(\\mathbb{Q}\\)的全体分割所构成的集合记作\\(\\mathbb{R}\\).\n\n上述定义是在说, 集合\\(A\\)不能是空集, A在\\(\\mathbb{Q}\\)中的补集也不能是空集。并且\\(A\\)中的元素总是小于其补集中的元素,这个要求有一个更直观的等价表述，我们将会以定理的形式给出其等价形式，并且证明。而第三条则要求\\(A\\)在通常的\\(&lt;\\)关系下没有最大元。\n\nTheorem 1 (戴德金分割的向下封闭性)  \\(A \\subseteq \\mathbb{Q}\\),并且\\(A \\neq \\emptyset, A \\neq \\mathbb{Q}\\),则: \\[\\forall a \\in A, \\forall b \\in \\mathbb{Q}-A \\Rightarrow a&lt;b\\] 的充分必要条件是\\[\\forall a \\in A,\\forall a'\\in \\mathbb{Q}, a'&lt;a \\Rightarrow a' \\in A\\]\n\nProof:\n必要性: 假设\\(a \\in A\\),\\(a'&lt;a\\),若\\(a' \\in \\mathbb{Q}-A\\),则一定有\\(a&lt;a'\\),得到了矛盾的结果，因此一定有\\(a' \\in A\\).\n充分性: 假设\\(a \\in A, b \\in \\mathbb{Q}-A\\),显然\\(a \\neq b\\).假设\\(b&lt;a\\),则一定有\\(b \\in A\\),这与\\(b \\in \\mathbb{Q}-A\\)是相互矛盾的. 因此\\(a&lt;b\\). \\(\\square\\)\n因此，可以将Definition 1中的第二条要求进行修改，也就是说，对于一个戴德金分割以及其中任意一个有理数，比它小的有理数同样属于这个戴德金分割中，称之为戴德金分割的向下封闭性。我们虽然给出了戴德金分割的定义，但是没有说明这样的数学对象是良好定义的，因为这样随意定义的数学对象可能是不存在的，此时这样的定义是无意义的，下面的例子就给出了一个切实的戴德金分割。\n\nExample 1 (戴德金分割的一个例子)  集合\\[A=\\{x \\in \\mathbb{Q}| x&lt;1\\}\\] 是一个戴德金分割.\n\n说明\\(A\\)是一个戴德金分割只需要按照Definition 1进行依次验证即可. 首先它不是空集，也不等于有理数集.因为\\(0 \\in A, 2 \\notin A\\). \\(\\forall a \\in A, \\forall a' \\in A\\), 若\\(a'&lt;a\\), 由于\\(a&lt;1\\), 因此\\(a'&lt;1\\), 进而\\(a' \\in A\\).最后，\\(\\forall a \\in A\\), 考虑有理数\\(\\frac{a+1}{2}\\), 它满足\\(a&lt;\\frac{a+1}{2}&lt;1\\), 这就是\\(A\\)中比\\(a\\)大的元素.\n在上述例子中，\\(\\mathbb{Q}-A\\)是集合\\(\\{x \\in \\mathbb{Q}|x \\geq 1\\}\\), 它有最小元1, 那么是不是对于任意的戴德金分割，其在有理数集中的补集总是具有最大元的呢?这个问题的答案十分关键，因为假设我们总能找到这样的数，我们称之为戴德金分割的“界数”。界数一旦存在，我们就能建立从戴德金分割到有理数集的一个双射，这说明我们新建立的集合本质上和有理数集没有什么太大区别，这意味着建立实数集的尝试将会失败的，下面就着重说明这个问题，在说明它之前，需要说明戴德金分割的补集具有向上封闭性。\n\nTheorem 2 (戴德金分割补集的向上封闭性)  \\(A \\subseteq \\mathbb{Q}\\),并且\\(A \\neq \\emptyset, A \\neq \\mathbb{Q}\\),则: \\[\\forall a \\in A, \\forall b \\in \\mathbb{Q}-A \\Rightarrow a&lt;b\\] 的充分必要条件是\\[\\forall b \\in \\mathbb{Q}-A,\\forall b'\\in \\mathbb{Q}, b&lt;b' \\Rightarrow b' \\in \\mathbb{Q}-A\\]\n\n它的证明完全可以仿照Theorem 1证明进行，此处不再重复冗余的叙述。现在我们假设对于任意一个戴德金分割，其补集都存在“界数”，也就是最小元，最小元存在则一定唯一，因此我们将\\(A\\)的补集的最小元记作\\(\\text{Bd}(A)\\).下面说明\\(A\\)一定可以表示为 \\[A=\\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(A)\\}\\] 我们只需证明其补集可以表示为 \\[B=\\{x \\in \\mathbb{Q}|x \\geq \\text{Bd}(A)\\}\\] 即可. \\(\\forall y \\in B\\), 若\\(y=\\text{Bd}(A)\\), 则一定有\\(y \\in \\mathbb{Q}-A\\), 因为\\(\\text{Bd}(A)\\)是\\(\\mathbb{Q}-A\\)的最小元. 若\\(y&gt;\\text{Bd}(A)\\), 根据Theorem 2, 同样有\\(y \\in \\mathbb{Q}-A\\).因此 \\[ B \\subseteq \\mathbb{Q}-A\\] 反过来，\\(\\forall y \\in \\mathbb{Q}-A\\), 由于\\(\\text{Bd}(A)\\)是其最小元， 则一定有\\(y \\geq \\text{Bd}(A)\\), 因此\\(y \\in B\\), 这样得到 \\[\\mathbb{Q}-A \\subseteq B\\] 也就是 \\[\\mathbb{Q}-A = B\\] 因此我们证明，假设界数是存在的，则任意一个戴德金分割\\(A\\)可以唯一表示成\\[A=\\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(A)\\}\\]的形式。我们可以构建从\\(\\mathbb{R}\\)到\\(\\mathbb{Q}\\)的一个双射\\(f: \\mathbb{R} \\to \\mathbb{Q}\\). \\[ f(A)=\\text{Bd}(A), \\forall A \\in \\mathbb{Q}\\] 我们证明它是一个双射. 若\\(f(A)=f(B)\\), 也就是\\(\\text{Bd}(A)=\\text{Bd}(B)\\), 而 \\[A= \\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(A)\\}=\\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(B)\\}=B\\], 因此\\(f\\)是单射. 对于任意一个有理数\\(a \\in \\mathbb{Q}\\), 戴德金分割\\(\\{x\\in \\mathbb{Q}|x&lt;a\\}\\)的界数恰好为\\(a\\).因此\\(f\\)还是满射. 进而\\(f\\)是双射. 所以界数如果普遍存在，我们不期望的事情一定会发生——存在从\\(\\mathbb{Q}\\)至\\(\\mathbb{R}\\)的双射。好在界数并不是普遍存在的，下面给出具体的例子。\n\nExample 2 (不存在界数的Dedekind分割)  集合\\[A=\\{x \\in \\mathbb{Q}| x&lt;0 \\lor x^2&lt;2 \\}\\] 是一个戴德金分割, 并且不存在界数."
+  },
+  {
+    "objectID": "math-analysis/lecture1_real_number.html#实数的定义",
+    "href": "math-analysis/lecture1_real_number.html#实数的定义",
+    "title": "Mathematics Lecture Notes",
+    "section": "",
+    "text": "实数有多种定义方式，在此之前，我们假设已经学习过有理数，并且在有理数集上定义了我们所熟知的序关系以及四则运算.\n\n\n\nDefinition 1 (戴德金分割)  \\(A \\subseteq \\mathbb{Q}\\)，若集合\\(A\\)满足:\n\n\\(A \\neq \\emptyset\\) 并且 \\(A \\neq \\mathbb{Q}\\)\n\\(\\forall a \\in A, \\forall b \\in \\mathbb{Q}-A\\),均有 \\(a&lt;b\\)\n\\(\\forall a \\in A\\),\\(\\exists c \\in A\\),使得 \\(a&lt;c\\)\n\n则称满足以上三个条件的有理数子集\\(A\\)为\\(\\mathbb{Q}\\)的一个分割. 将\\(\\mathbb{Q}\\)的全体分割所构成的集合记作\\(\\mathbb{R}\\).\n\n上述定义是在说, 集合\\(A\\)不能是空集, A在\\(\\mathbb{Q}\\)中的补集也不能是空集。并且\\(A\\)中的元素总是小于其补集中的元素,这个要求有一个更直观的等价表述，我们将会以定理的形式给出其等价形式，并且证明。而第三条则要求\\(A\\)在通常的\\(&lt;\\)关系下没有最大元。\n\nTheorem 1 (戴德金分割的向下封闭性)  \\(A \\subseteq \\mathbb{Q}\\),并且\\(A \\neq \\emptyset, A \\neq \\mathbb{Q}\\),则: \\[\\forall a \\in A, \\forall b \\in \\mathbb{Q}-A \\Rightarrow a&lt;b\\] 的充分必要条件是\\[\\forall a \\in A,\\forall a'\\in \\mathbb{Q}, a'&lt;a \\Rightarrow a' \\in A\\]\n\nProof:\n必要性: 假设\\(a \\in A\\),\\(a'&lt;a\\),若\\(a' \\in \\mathbb{Q}-A\\),则一定有\\(a&lt;a'\\),得到了矛盾的结果，因此一定有\\(a' \\in A\\).\n充分性: 假设\\(a \\in A, b \\in \\mathbb{Q}-A\\),显然\\(a \\neq b\\).假设\\(b&lt;a\\),则一定有\\(b \\in A\\),这与\\(b \\in \\mathbb{Q}-A\\)是相互矛盾的. 因此\\(a&lt;b\\). \\(\\square\\)\n因此，可以将Definition 1中的第二条要求进行修改，也就是说，对于一个戴德金分割以及其中任意一个有理数，比它小的有理数同样属于这个戴德金分割中，称之为戴德金分割的向下封闭性。我们虽然给出了戴德金分割的定义，但是没有说明这样的数学对象是良好定义的，因为这样随意定义的数学对象可能是不存在的，此时这样的定义是无意义的，下面的例子就给出了一个切实的戴德金分割。\n\nExample 1 (戴德金分割的一个例子)  集合\\[A=\\{x \\in \\mathbb{Q}| x&lt;1\\}\\] 是一个戴德金分割.\n\n说明\\(A\\)是一个戴德金分割只需要按照Definition 1进行依次验证即可. 首先它不是空集，也不等于有理数集.因为\\(0 \\in A, 2 \\notin A\\). \\(\\forall a \\in A, \\forall a' \\in A\\), 若\\(a'&lt;a\\), 由于\\(a&lt;1\\), 因此\\(a'&lt;1\\), 进而\\(a' \\in A\\).最后，\\(\\forall a \\in A\\), 考虑有理数\\(\\frac{a+1}{2}\\), 它满足\\(a&lt;\\frac{a+1}{2}&lt;1\\), 这就是\\(A\\)中比\\(a\\)大的元素.\n在上述例子中，\\(\\mathbb{Q}-A\\)是集合\\(\\{x \\in \\mathbb{Q}|x \\geq 1\\}\\), 它有最小元1, 那么是不是对于任意的戴德金分割，其在有理数集中的补集总是具有最大元的呢?这个问题的答案十分关键，因为假设我们总能找到这样的数，我们称之为戴德金分割的“界数”。界数一旦存在，我们就能建立从戴德金分割到有理数集的一个双射，这说明我们新建立的集合本质上和有理数集没有什么太大区别，这意味着建立实数集的尝试将会失败的，下面就着重说明这个问题，在说明它之前，需要说明戴德金分割的补集具有向上封闭性。\n\nTheorem 2 (戴德金分割补集的向上封闭性)  \\(A \\subseteq \\mathbb{Q}\\),并且\\(A \\neq \\emptyset, A \\neq \\mathbb{Q}\\),则: \\[\\forall a \\in A, \\forall b \\in \\mathbb{Q}-A \\Rightarrow a&lt;b\\] 的充分必要条件是\\[\\forall b \\in \\mathbb{Q}-A,\\forall b'\\in \\mathbb{Q}, b&lt;b' \\Rightarrow b' \\in \\mathbb{Q}-A\\]\n\n它的证明完全可以仿照Theorem 1证明进行，此处不再重复冗余的叙述。现在我们假设对于任意一个戴德金分割，其补集都存在“界数”，也就是最小元，最小元存在则一定唯一，因此我们将\\(A\\)的补集的最小元记作\\(\\text{Bd}(A)\\).下面说明\\(A\\)一定可以表示为 \\[A=\\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(A)\\}\\] 我们只需证明其补集可以表示为 \\[B=\\{x \\in \\mathbb{Q}|x \\geq \\text{Bd}(A)\\}\\] 即可. \\(\\forall y \\in B\\), 若\\(y=\\text{Bd}(A)\\), 则一定有\\(y \\in \\mathbb{Q}-A\\), 因为\\(\\text{Bd}(A)\\)是\\(\\mathbb{Q}-A\\)的最小元. 若\\(y&gt;\\text{Bd}(A)\\), 根据Theorem 2, 同样有\\(y \\in \\mathbb{Q}-A\\).因此 \\[ B \\subseteq \\mathbb{Q}-A\\] 反过来，\\(\\forall y \\in \\mathbb{Q}-A\\), 由于\\(\\text{Bd}(A)\\)是其最小元， 则一定有\\(y \\geq \\text{Bd}(A)\\), 因此\\(y \\in B\\), 这样得到 \\[\\mathbb{Q}-A \\subseteq B\\] 也就是 \\[\\mathbb{Q}-A = B\\] 因此我们证明，假设界数是存在的，则任意一个戴德金分割\\(A\\)可以唯一表示成\\[A=\\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(A)\\}\\]的形式。我们可以构建从\\(\\mathbb{R}\\)到\\(\\mathbb{Q}\\)的一个双射\\(f: \\mathbb{R} \\to \\mathbb{Q}\\). \\[ f(A)=\\text{Bd}(A), \\forall A \\in \\mathbb{Q}\\] 我们证明它是一个双射. 若\\(f(A)=f(B)\\), 也就是\\(\\text{Bd}(A)=\\text{Bd}(B)\\), 而 \\[A= \\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(A)\\}=\\{x \\in \\mathbb{Q}|x&lt;\\text{Bd}(B)\\}=B\\], 因此\\(f\\)是单射. 对于任意一个有理数\\(a \\in \\mathbb{Q}\\), 戴德金分割\\(\\{x\\in \\mathbb{Q}|x&lt;a\\}\\)的界数恰好为\\(a\\).因此\\(f\\)还是满射. 进而\\(f\\)是双射. 所以界数如果普遍存在，我们不期望的事情一定会发生——存在从\\(\\mathbb{Q}\\)至\\(\\mathbb{R}\\)的双射。好在界数并不是普遍存在的，下面给出具体的例子。\n\nExample 2 (不存在界数的Dedekind分割)  集合\\[A=\\{x \\in \\mathbb{Q}| x&lt;0 \\lor x^2&lt;2 \\}\\] 是一个戴德金分割, 并且不存在界数."
+  }
+]

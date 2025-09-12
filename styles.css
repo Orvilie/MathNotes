@@ -1,0 +1,119 @@
+/* =========================================
+   Quarto 数学模块美化 CSS 文件
+   作者: AI 助手
+   版本: 3.0
+   说明: 本文件针对 Quarto 的数学模块（定义、定理等）进行美化。
+         主要目标是修复标题加粗问题，并优化代码结构。
+   ========================================= */
+
+/* --- 1. 模块基础样式 --- */
+/* 为所有数学模块定义通用的外观和交互效果 */
+.definition, .theorem, .corollary, .lemma, .example, .proof, .remark {
+  /* 基础边框和背景 */
+  border-width: 2px;
+  border-style: solid;
+  border-radius: 12px;
+  padding: 2em;
+  margin: 2.5em 0;
+  
+  /* 阴影和过渡效果 */
+  background-color: #fafafa;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 悬停时的“浮起”效果 */
+.definition:hover, .theorem:hover, .corollary:hover, .lemma:hover, .example:hover, .proof:hover, .remark:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* --- 2. 模块标题样式 --- */
+/* 使用 `header` 选择器来精准定位 Quarto 自动生成的标题，修复加粗问题 */
+.definition > header,
+.theorem > header,
+.corollary > header,
+.lemma > header,
+.example > header,
+.proof > header,
+.remark > header {
+  /* 标题基础样式 */
+  font-weight: 700;
+  font-size: 1.25em;
+  color: #333;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+  margin-top: 0;
+  margin-bottom: 1em;
+  
+  /* 标题下方装饰线 */
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 0.75em;
+}
+
+/* --- 3. 不同模块的独有样式 --- */
+/* 为每个模块设置独特的颜色和图标 */
+
+/* 定义 (Definition) */
+.definition { border-color: #004d40; }
+.definition > header::before {
+  content: "■ ";
+  color: #004d40;
+}
+
+/* 定理 (Theorem) */
+.theorem { border-color: #0d47a1; }
+.theorem > header::before {
+  content: "▲ ";
+  color: #0d47a1;
+}
+
+/* 推论 (Corollary) */
+.corollary { border-color: #b71c1c; }
+.corollary > header::before {
+  content: "♦ ";
+  color: #b71c1c;
+}
+
+/* 例子 (Example) */
+.example { border-color: #f57f17; }
+.example > header::before {
+  content: "★ ";
+  color: #f57f17;
+}
+
+/* 证明 (Proof) */
+.proof {
+  border-color: #1a237e;
+  border-left: 5px solid #1a237e;
+  border-radius: 0 12px 12px 0;
+  background-color: #f0f4ff;
+  padding: 1.5em 2em 1.5em 2.5em;
+}
+.proof > header::before {
+  content: "✓ ";
+  color: #1a237e;
+}
+
+/* 证明结束标记 QED */
+.proof::after {
+  content: "∎";
+  float: right;
+  font-weight: bold;
+  color: #888;
+  font-size: 1.5em;
+  margin-right: 0.5em;
+}
+
+/* 注释 (Remark) */
+.remark {
+  border-color: #4a148c;
+  border-left: 5px solid #4a148c;
+  border-radius: 0 12px 12px 0;
+  background-color: #fbf0ff;
+  padding: 1.5em 2em 1.5em 2.5em;
+}
+.remark > header::before {
+  content: "i ";
+  color: #4a148c;
+}
