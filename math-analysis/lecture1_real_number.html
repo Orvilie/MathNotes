@@ -170,7 +170,7 @@ window.Quarto = {
 <li><span class="math inline">\(\forall a \in A, \forall b \in \mathbb{Q}-A\)</span>,均有 <span class="math inline">\(a&lt;b\)</span></li>
 <li><span class="math inline">\(\forall a \in A\)</span>,<span class="math inline">\(\exists c \in A\)</span>,使得 <span class="math inline">\(a&lt;c\)</span></li>
 </ul>
-<p>则称满足以上三个条件的有理数子集<span class="math inline">\(A\)</span>为<span class="math inline">\(\mathbb{Q}\)</span>的一个分割. 将<span class="math inline">\(\mathbb{Q}\)</span>的全体分割所构成的集合记作<span class="math inline">\(\mathbb{R}\)</span>.</p>
+<p>则称满足以上三个条件的有理数子集<span class="math inline">\(A\)</span>为<span class="math inline">\(\mathbb{Q}\)</span>的一个分割. 将<span class="math inline">\(\mathbb{Q}\)</span>的全体分割所构成的集合记作<span class="math inline">\(\mathbb{R}\)</span>, 称为实数集.</p>
 </div>
 <p>上述定义是在说, 集合<span class="math inline">\(A\)</span>不能是空集, A在<span class="math inline">\(\mathbb{Q}\)</span>中的补集也不能是空集。并且<span class="math inline">\(A\)</span>中的元素总是小于其补集中的元素,这个要求有一个更直观的等价表述，我们将会以定理的形式给出其等价形式，并且证明。而第三条则要求<span class="math inline">\(A\)</span>在通常的<span class="math inline">\(&lt;\)</span>关系下没有最大元。</p>
 <div id="thm-Dedekind" class="theorem">
@@ -191,6 +191,108 @@ window.Quarto = {
 <p>它的证明完全可以仿照<a href="#thm-Dedekind" class="quarto-xref">Theorem&nbsp;1</a>证明进行，此处不再重复冗余的叙述。现在我们假设对于任意一个戴德金分割，其补集都存在“界数”，也就是最小元，最小元存在则一定唯一，因此我们将<span class="math inline">\(A\)</span>的补集的最小元记作<span class="math inline">\(\text{Bd}(A)\)</span>.下面说明<span class="math inline">\(A\)</span>一定可以表示为 <span class="math display">\[A=\{x \in \mathbb{Q}|x&lt;\text{Bd}(A)\}\]</span> 我们只需证明其补集可以表示为 <span class="math display">\[B=\{x \in \mathbb{Q}|x \geq \text{Bd}(A)\}\]</span> 即可. <span class="math inline">\(\forall y \in B\)</span>, 若<span class="math inline">\(y=\text{Bd}(A)\)</span>, 则一定有<span class="math inline">\(y \in \mathbb{Q}-A\)</span>, 因为<span class="math inline">\(\text{Bd}(A)\)</span>是<span class="math inline">\(\mathbb{Q}-A\)</span>的最小元. 若<span class="math inline">\(y&gt;\text{Bd}(A)\)</span>, 根据<a href="#thm-coDedekind" class="quarto-xref">Theorem&nbsp;2</a>, 同样有<span class="math inline">\(y \in \mathbb{Q}-A\)</span>.因此 <span class="math display">\[ B \subseteq \mathbb{Q}-A\]</span> 反过来，<span class="math inline">\(\forall y \in \mathbb{Q}-A\)</span>, 由于<span class="math inline">\(\text{Bd}(A)\)</span>是其最小元， 则一定有<span class="math inline">\(y \geq \text{Bd}(A)\)</span>, 因此<span class="math inline">\(y \in B\)</span>, 这样得到 <span class="math display">\[\mathbb{Q}-A \subseteq B\]</span> 也就是 <span class="math display">\[\mathbb{Q}-A = B\]</span> 因此我们证明，假设界数是存在的，则任意一个戴德金分割<span class="math inline">\(A\)</span>可以唯一表示成<span class="math display">\[A=\{x \in \mathbb{Q}|x&lt;\text{Bd}(A)\}\]</span>的形式。我们可以构建从<span class="math inline">\(\mathbb{R}\)</span>到<span class="math inline">\(\mathbb{Q}\)</span>的一个双射<span class="math inline">\(f: \mathbb{R} \to \mathbb{Q}\)</span>. <span class="math display">\[ f(A)=\text{Bd}(A), \forall A \in \mathbb{Q}\]</span> 我们证明它是一个双射. 若<span class="math inline">\(f(A)=f(B)\)</span>, 也就是<span class="math inline">\(\text{Bd}(A)=\text{Bd}(B)\)</span>, 而 <span class="math display">\[A= \{x \in \mathbb{Q}|x&lt;\text{Bd}(A)\}=\{x \in \mathbb{Q}|x&lt;\text{Bd}(B)\}=B\]</span>, 因此<span class="math inline">\(f\)</span>是单射. 对于任意一个有理数<span class="math inline">\(a \in \mathbb{Q}\)</span>, 戴德金分割<span class="math inline">\(\{x\in \mathbb{Q}|x&lt;a\}\)</span>的界数恰好为<span class="math inline">\(a\)</span>.因此<span class="math inline">\(f\)</span>还是满射. 进而<span class="math inline">\(f\)</span>是双射. 所以界数如果普遍存在，我们不期望的事情一定会发生——存在从<span class="math inline">\(\mathbb{Q}\)</span>至<span class="math inline">\(\mathbb{R}\)</span>的双射。好在界数并不是普遍存在的，下面给出具体的例子。</p>
 <div id="exm-DedekindCut2" class="theorem example">
 <p><span class="theorem-title"><strong>Example 2 (不存在界数的Dedekind分割)</strong></span> <br> 集合<span class="math display">\[A=\{x \in \mathbb{Q}| x&lt;0 \lor x^2&lt;2 \}\]</span> 是一个戴德金分割, 并且不存在界数.</p>
+</div>
+<p>首先, <span class="math inline">\(0 \in A, 2 \notin A\)</span>, <span class="math inline">\(A\)</span>不是空集，也不是整个有理数集.</p>
+<p>第二, 证明<span class="math inline">\(A\)</span>的向下封闭性. <span class="math inline">\(\forall a \in A\)</span>, <span class="math inline">\(a'&lt;a\)</span>. 若<span class="math inline">\(a \leq 0\)</span>, 则<span class="math inline">\(a'&lt;0\)</span>, 因此<span class="math inline">\(a' \in A\)</span>. 若<span class="math inline">\(a&gt;0\)</span>, 当<span class="math inline">\(a' \leq 0\)</span>时, <span class="math inline">\(a' \in A\)</span>, 当<span class="math inline">\(a'&gt;0\)</span>时, 有<span class="math inline">\((a')^2&lt;a^2\)</span>, 因为<span class="math inline">\(a&gt;0\)</span>时一定有<span class="math inline">\(a^2&lt;2\)</span>, 因此<span class="math inline">\((a')^2&lt;2\)</span>, 进而<span class="math inline">\(a' \in A\)</span>.</p>
+<p>第三，证明<span class="math inline">\(A\)</span>中没有最大元.当<span class="math inline">\(a \leq 0\)</span>时，<span class="math inline">\(1 \in A\)</span>是比<span class="math inline">\(a\)</span>更大的元素. 当<span class="math inline">\(a&gt;0\)</span>时，我们证明有理数 <span class="math display">\[\frac{2a+2}{a+2}\]</span> 就是<span class="math inline">\(A\)</span>中的一个比<span class="math inline">\(a\)</span>大的数. 可以得到 <span class="math display">\[\frac{2a+2}{a+2}-a=\frac{2-a^2}{a+2}&gt;0\]</span> 以及 <span class="math display">\[(\frac{2a+2}{a+2})^2-2=\frac{2(a^2-2)}{(a+2)^2}&lt;0\]</span> 下面说明<span class="math inline">\(A\)</span>的补集<span class="math inline">\(B=\{x \in \mathbb{Q}|x \geq 0 \wedge x^2 \geq 2\}\)</span>中没有最小元.假设<span class="math inline">\(b \in B\)</span>, 我们立刻得到 <span class="math display">\[ \frac{2b+2}{b+2}\]</span> 就是<span class="math inline">\(B\)</span>中比<span class="math inline">\(b\)</span>小的元素. 这显然是一个正数, 有 <span class="math display">\[\frac{2b+2}{b+2}-b=\frac{2-b^2}{b+2}&lt;0\]</span> 以及 <span class="math display">\[(\frac{2b+2}{b+2})^2-2=\frac{2(b^2-2)}{(b+2)^2}&gt;0\]</span> 这样就说明了<span class="math inline">\(A\)</span>中确实没有最小的元素.</p>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span><br> <strong>构造上述有理数的技巧</strong>:上述构造技巧其实是一种取巧的方法，如果我们学过数列的极限，就会知道 <span class="math display">\[a_{n+1}=\frac{2a_n+2}{a_n+2}\]</span> 是趋向于<span class="math inline">\(\sqrt{2}\)</span>的一个数列. 更广泛地, <span class="math display">\[a_{m+1}=\frac{ma_n+m}{a_n+m}\]</span> 是趋向于<span class="math inline">\(\sqrt{m}\)</span>的一个数列. 构造这样的迭代公式是十分简单的，只要尝试让其不动点是<span class="math inline">\(\sqrt{m}\)</span>即可. 远远不知这一种构造方法.此外，将<span class="math inline">\(A\)</span>简化成 <span class="math display">\[\{a \in \mathbb{Q}| a&lt;\sqrt{2}\}\]</span> 来试图说明<span class="math inline">\(A\)</span>中没有最大有理数，<span class="math inline">\(A\)</span>补集没有最小有理数在证明逻辑上是错误的，因为我们还没有定义实数. 因此只能通过构造的方式来进行. 而迭代公式仅仅提供了一种取巧的思路，证明时千万不能用到根号. 下面的定义正是根据界数的存在与否来将实数划分为有理数和无理数的.</p>
+</div>
+<div id="def-Rational_and_Irrational_numbers" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 2 (有理数和无理数)</strong></span> <br> <span class="math inline">\(\forall A \in \mathbb{R}\)</span>, 若:</p>
+<ul>
+<li><span class="math inline">\(\mathbb{Q}-A\)</span>中没有最小元, 称<span class="math inline">\(A\)</span>是一个<strong>无理数</strong>.</li>
+<li><span class="math inline">\(\mathbb{Q}-A\)</span>中有最小元, 称<span class="math inline">\(A\)</span>是一个<strong>有理数</strong>.</li>
+</ul>
+</div>
+</section>
+<section id="实数集合的序关系" class="level3">
+<h3 class="anchored" data-anchor-id="实数集合的序关系">实数集合的序关系</h3>
+<p>在引入实数集上的序关系之前, 我们需要严格定义<strong>二元关系</strong>这一术语. <strong>二元关系</strong>在数学中是十分重要的, <strong>映射</strong>这一在数学上的基石概念就是用<strong>二元关系</strong>来定义的, 我们后续同样会给出<strong>映射</strong>的严格数学定义.</p>
+<div id="def-binary_relation" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 3 (二元关系)</strong></span> <br> <span class="math inline">\(X,Y\)</span>是两个集合, 称集合<span class="math inline">\(R\)</span>是集合<span class="math inline">\(X\)</span>到<span class="math inline">\(Y\)</span>的<strong>二元关系</strong>当且仅当<span class="math inline">\(R \subseteq X \times Y\)</span>. 从集合<span class="math inline">\(X\)</span>到自身的二元关系也称为集合<span class="math inline">\(X\)</span>上的二元关系. 若<span class="math inline">\(R\)</span>是从<span class="math inline">\(X\)</span>到<span class="math inline">\(Y\)</span>的二元关系, <span class="math inline">\((x,y) \in R\)</span>常常记作<span class="math inline">\(R(x,y)\)</span>或者<span class="math inline">\(xRy\)</span>.</p>
+</div>
+<p>定义了二元关系之后, 给出<strong>全序关系</strong>的定义, 全序关系是特殊的二元关系, 它可以理解为<strong>小于等于</strong>这一概念的抽象化.</p>
+<div id="def-total_order" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 4 (全序关系)</strong></span> <br> <span class="math inline">\(X\)</span>是一个集合, <span class="math inline">\(\leq\)</span>是集合<span class="math inline">\(X\)</span>上的二元关系, 若它满足:</p>
+<ul>
+<li><strong>反对称性:</strong><span class="math inline">\(\forall x, y \in X\)</span>, 若<span class="math inline">\(x \leq y\)</span>且<span class="math inline">\(y \leq x\)</span>, 则<span class="math inline">\(x=y\)</span>.</li>
+<li><strong>传递性:</strong><span class="math inline">\(\forall x,y,z \in X\)</span>,若<span class="math inline">\(x \leq y\)</span>且<span class="math inline">\(y \leq z\)</span>则<span class="math inline">\(x \leq z\)</span>.</li>
+<li><strong>完全性:</strong><span class="math inline">\(\forall x,y \in X\)</span>, 要么<span class="math inline">\(x \leq y\)</span>, 要么<span class="math inline">\(y \leq x\)</span>.</li>
+</ul>
+<p>则称<span class="math inline">\(\leq\)</span>是集合<span class="math inline">\(X\)</span>上的<strong>全序关系</strong>, 二元组<span class="math inline">\((X, \leq)\)</span>称为<strong>全序集</strong>.</p>
+</div>
+<p>下面的定义给出了实数上通常的序关系, 并且其后的定理证明它就是一个全序关系.</p>
+<div id="def-order_of_real_number" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 5 (实数上的序关系)</strong></span> <br> <span class="math inline">\(\mathbb{R}\)</span>是实数集, 定义其上的二元关系如下:</p>
+<ul>
+<li><strong>小于等于</strong>：<span class="math display">\[\leq=\{(A,B) \in \mathbb{R} \times \mathbb{R}|A \subseteq B\}\]</span></li>
+<li><strong>小于</strong><span class="math display">\[&lt;=\{(A,B) \in \mathbb{R} \times \mathbb{R}|A \subsetneq B\}\]</span></li>
+</ul>
+</div>
+<div id="thm-order_of_real_number" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (<span class="math inline">\(\mathbb{R}\)</span>上的全序关系)</strong></span> <br> <span class="math inline">\((\mathbb{R},\leq)\)</span>是全序集</p>
+</div>
+<p><strong>Proof</strong> <br> 验证<a href="#def-total_order" class="quarto-xref">Definition&nbsp;4</a>的前两条是容易的, 只需要用到集合包含关系的性质. 只有第三条的验证用到了不属于集合本身的内容, 它的验证用到了戴德金分割的性质. 假设存在<span class="math inline">\(A, B \in \mathbb{R}\)</span>, 使得 <span class="math display">\[ (A,B) \notin \leq \quad \wedge \quad (B,A) \notin \leq \]</span> 这等价于 <span class="math display">\[ \exists a \in A, a \notin B\]</span> 并且 <span class="math display">\[\exists b \in B, b \notin A\]</span> 由于<span class="math inline">\(a \in \mathbb{Q}-B\)</span>, 因此 <span class="math inline">\(b&lt;a\)</span>, 同理可得<span class="math inline">\(a&lt;b\)</span>, 得到了矛盾的结果. 因此, 要么<span class="math inline">\((A,B) \in \leq\)</span>, 要么<span class="math inline">\((B,A) \in \leq\)</span></p>
+<p><span class="math inline">\(\square\)</span></p>
+<div id="thm-dichotomy_and_trichotomy" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (实数的二歧性和三歧性)</strong></span> <br> <span class="math inline">\(\forall A,B \in \mathbb{R}\)</span>, 以下两个命题有且仅有一个成立:</p>
+<ul>
+<li><span class="math inline">\(A \leq B\)</span></li>
+<li><span class="math inline">\(B&lt;A\)</span></li>
+</ul>
+<p>以下三个命题有且仅有一个成立:</p>
+<ul>
+<li><span class="math inline">\(A&lt;B\)</span></li>
+<li><span class="math inline">\(A=B\)</span></li>
+<li><span class="math inline">\(B&lt;A\)</span></li>
+</ul>
+</div>
+<p><strong>Proof</strong> <br> <strong>二歧性:</strong>假设两个命题均成立, 则<span class="math inline">\(A \subseteq B\)</span>且<span class="math inline">\(B \subsetneq A\)</span>, 这是矛盾的. 假设两个命题均不成立. 由于<span class="math inline">\(A \leq B\)</span>不成立, 根据<a href="#thm-order_of_real_number" class="quarto-xref">Theorem&nbsp;3</a>, <span class="math inline">\(B \leq A\)</span>成立. 因此<span class="math inline">\(A=B\)</span>. 这与<span class="math inline">\(A \leq B\)</span>不成立是矛盾的. 所以两个命题有且仅有一个是成立的.</p>
+<p><strong>三歧性:</strong> 假设三个命题之后没有一个是成立的. 此时<span class="math inline">\(A \leq B\)</span>与<span class="math inline">\(B&lt;A\)</span>均不成立. 与二歧性矛盾, 因此至少有一个是成立的. 假设<span class="math inline">\(A&lt;B\)</span>. 根据定义<span class="math inline">\(A=B\)</span>不成立, <span class="math inline">\(B&lt;A\)</span>不成立. 类似可验证：对于<span class="math inline">\(A=B\)</span>, 若它成立, 则另外两个不成立. <span class="math inline">\(B&lt;A\)</span>也是这样.</p>
+<p><span class="math inline">\(\square\)</span></p>
+</section>
+<section id="确界原理" class="level3">
+<h3 class="anchored" data-anchor-id="确界原理">确界原理</h3>
+<p>确界原理是实数完备性的众多等价表述之一, 与它等价的实数完备性定理还有：闭区间套定理、单调有界收敛定理、Cauchy收敛准则、 海涅-博雷尔有限覆盖定理、列紧性定理. 在讨论确界之前, 需要讨论上界和下界, 我们这里打算采用更为普适的方式讨论上下界, 具体地来说, 我们不打算将上下界的定义囿于实数集上, 而是将其定义在偏序集上.</p>
+<div id="def-partially_ordered" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 6 (偏关系)</strong></span> <br> <span class="math inline">\(X\)</span>是一个集合, <span class="math inline">\(\leq\)</span>是集合<span class="math inline">\(X\)</span>上的二元关系, 若它满足:</p>
+<ul>
+<li><strong>反对称性:</strong><span class="math inline">\(\forall x, y \in X\)</span>, 若<span class="math inline">\(x \leq y\)</span>且<span class="math inline">\(y \leq x\)</span>, 则<span class="math inline">\(x=y\)</span>.</li>
+<li><strong>传递性:</strong><span class="math inline">\(\forall x,y,z \in X\)</span>,若<span class="math inline">\(x \leq y\)</span>且<span class="math inline">\(y \leq z\)</span>则<span class="math inline">\(x \leq z\)</span>.</li>
+<li><strong>自反性:</strong><span class="math inline">\(\forall x \in X\)</span>, <span class="math inline">\(x \leq x\)</span>.</li>
+</ul>
+<p>则称<span class="math inline">\(\leq\)</span>是集合<span class="math inline">\(X\)</span>上的<strong>偏关系</strong>, 二元组<span class="math inline">\((X, \leq)\)</span>称为<strong>偏序集</strong>.</p>
+</div>
+<p>可以看到, 偏序集只不过是把全序集的完全性修改为自反性, 这种要求是一种削弱, 偏序集的自反性仅要求任意一个元素都可以和自己比较, 而全序集的完全性要求任意两个元素都可以比较. 这样看来, <strong>全序是特殊的偏序</strong>.</p>
+<div id="def-bound" class="theorem definition">
+<p><span class="theorem-title"><strong>Definition 7 (上下界)</strong></span> <br> <span class="math inline">\((X, \leq)\)</span>是偏序集.</p>
+<ul>
+<li><p><span class="math inline">\(A \subseteq X\)</span>. 若<span class="math inline">\(\exists m \in X\)</span>, <span class="math inline">\(\forall a \in A\)</span>, 均有<span class="math inline">\(a \leq m\)</span>, 称<span class="math inline">\(m\)</span>为<span class="math inline">\(A\)</span>在<span class="math inline">\(x\)</span>中的一个<strong>上界</strong>. 若<span class="math inline">\(\exists n \in X\)</span>, <span class="math inline">\(\forall a \in A\)</span>, 均有<span class="math inline">\(n \leq a\)</span>, 称<span class="math inline">\(n\)</span>为<span class="math inline">\(A\)</span>在<span class="math inline">\(X\)</span>中的一个<strong>下界</strong>.</p></li>
+<li><p>若<span class="math inline">\(m\)</span>是<span class="math inline">\(A\)</span>在<span class="math inline">\(X\)</span>中的一个上界, 并且对于<span class="math inline">\(A\)</span>在<span class="math inline">\(X\)</span>中的任意上界<span class="math inline">\(m'\)</span>, 均有<span class="math inline">\(m \leq m'\)</span>称<span class="math inline">\(m\)</span>是<span class="math inline">\(A\)</span>在<span class="math inline">\(X\)</span>中的<strong>上确界</strong>. 若<span class="math inline">\(n\)</span>是<span class="math inline">\(A\)</span>在<span class="math inline">\(X\)</span>中的一个下界, 并且对于<span class="math inline">\(A\)</span>在<span class="math inline">\(X\)</span>中的任意下界<span class="math inline">\(n'\)</span>, 均有<span class="math inline">\(n' \leq n\)</span>, 则称<span class="math inline">\(n\)</span>是<span class="math inline">\(A\)</span>在<span class="math inline">\(X\)</span>中的<strong>下确界</strong>.</p></li>
+</ul>
+</div>
+<p>从定义上来说，上确界就是最小上界, 下确界就是最大下界. 由于偏序集存在反对称性, 因此有下面的确界唯一性定理, 它的证明只依赖于确界的定义以及反对称性, 证明是容易的.</p>
+<div id="thm-unique_bound" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (确界唯一性定理)</strong></span> <br> <span class="math inline">\((X, \leq)\)</span>是偏序集, 若<span class="math inline">\(X\)</span>存在上(下)确界, 则上(下)确界唯一.</p>
+</div>
+<p>确界的唯一性并不是实数所独有的, 而是所有的偏序集都具备的性质, 对于实数, 我们希望能描绘它的一个性质, 这个性质是实数具备而有理数不具备的, 下面的确界原理就是这样的性质.</p>
+<div id="thm-bound_principle1" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 6 (确界原理1)</strong></span> <br> <span class="math inline">\(\mathbb{R}\)</span>的非空子集若在<span class="math inline">\(\mathbb{R}\)</span>中有上界, 则在<span class="math inline">\(\mathbb{R}\)</span>中一定有上确界.</p>
+</div>
+<p><strong>Proof:</strong></p>
+<p>通过构造的方式证明这个定理. 假设 <span class="math display">\[\{A_\alpha| \alpha \in I\}\]</span> 是<span class="math inline">\(\mathbb{R}\)</span>的一个具有上界的非空子集. 其中<span class="math inline">\(I\)</span>是一个指标集. 我们尝试构造它的上确界,下面给出思路, 我们知道对于任意一个<span class="math inline">\(\alpha\)</span>, 均有 <span class="math display">\[ A_\alpha \subseteq M\]</span> 其中<span class="math inline">\(M\)</span>是任意一个指定的上界. 那么有 <span class="math display">\[ \bigcup_{\alpha \in I} A_\alpha \subseteq M\]</span> 也就是说<span class="math inline">\(M\)</span>的任意一个上界都包该含集合，也就是<span class="math display">\[\bigcup_{\alpha \in I} A_\alpha \subseteq M\]</span> 并且由于这个集合是通过并集构造的, 因此它满足 <span class="math display">\[A_\beta \subseteq \bigcup_{\alpha \in I} A_\alpha, \forall \beta \in I\]</span> 假设这个并集是一个实数，我们就有 <span class="math display">\[A_\beta \leq \bigcup_{\alpha \in I} A_\alpha \leq M, \forall \beta \in I\]</span> 其中<span class="math inline">\(M\)</span>是任意上界, 所以这个并集可能是上确界的良好候选者, 如果它确实是一个实数, 那么我们的证明就完成了. 也就是说，我们只需证明这个并集(这个良好的候选者记作B)是Dedekind分割即可.它不是空集是显然的, 它也不是有理数集合, 因为 <span class="math display">\[ B=\bigcup_{\alpha in I} A_\alpha \subseteq M\]</span> 而<span class="math inline">\(M\)</span>是一个上界, 它作为实数, 是<span class="math inline">\(\mathbb{Q}\)</span>的真子集. <span class="math inline">\(B\)</span>的向下封闭性的证明也是简单的, <span class="math inline">\(\forall b \in B, b'\in \mathbb{Q}, b'&lt;b\)</span>, <span class="math inline">\(\exists \beta \in I\)</span>, 使得 <span class="math display">\[b \in A_\beta\]</span> <span class="math inline">\(A_\beta\)</span>作为实数具有向下封闭性, 因此 <span class="math display">\[ b' \in A_\beta \subseteq B\]</span> 最后需要证明<span class="math inline">\(B\)</span>中没有最大元. <span class="math inline">\(\forall c \in B\)</span>, 同样<span class="math inline">\(\exists \gamma \in I\)</span>, 使得 <span class="math display">\[ c \in A_\gamma\]</span> 进而<span class="math inline">\(\exists c' \in A_\gamma\)</span>, 使得 <span class="math display">\[ c&lt;c'\]</span> 而<span class="math inline">\(A_\gamma \subseteq B\)</span>, 得到<span class="math inline">\(c' \in B\)</span>. 因此无最大元得到证明. <span class="math inline">\(\square\)</span></p>
+<p><a href="#thm-bound_principle1" class="quarto-xref">Theorem&nbsp;6</a>告诉我们, 对于非空实数集, 存在上界蕴含着存在上确界. 而存在上确界蕴含着存在上界, 因为上确界就是特殊的上界, 它是最小的上界. 因此, 有下面的结论.</p>
+<div id="thm-bound_principle2" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7 (上确界存在的充分必要条件)</strong></span> <br> <span class="math inline">\(\mathbb{R}\)</span>的非空子集在<span class="math inline">\(\mathbb{R}\)</span>中有上确界的充分必要条件是它在<span class="math inline">\(\mathbb{R}\)</span>中有上界.</p>
+</div>
+<p>下面的定理是上确界原理的对偶原理, 它可以很方便地利用上确界原理来证明.</p>
+<div id="thm-bound_principle3" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 8 (确界原理2)</strong></span> <br> <span class="math inline">\(\mathbb{R}\)</span>的非空子集若在<span class="math inline">\(\mathbb{R}\)</span>中有下界, 则在<span class="math inline">\(\mathbb{R}\)</span>中一定有下确界.</p>
+</div>
+<p><strong>Proof:</strong> 同样假设 <span class="math display">\[\{A_\alpha| \alpha \in I\}\]</span> 是<span class="math inline">\(\mathbb{R}\)</span>的一个具有上界的非空子集. 定义集合: <span class="math display">\[\{S_\beta| \beta \in J\}\]</span> 是其所有下界所构成的集合. 这个集合是有上界的, <span class="math inline">\(\{A_\alpha| \alpha \in I\}\)</span>中任意一个元素都是其上界. 根据<a href="#thm-bound_principle1" class="quarto-xref">Theorem&nbsp;6</a>, 集合 <span class="math display">\[ \bigcup_{\beta \in J}S_\beta \]</span>就是其上确界. 我们证明它还是集合<span class="math inline">\(\{A_\alpha| \alpha \in I\}\)</span>的下确界. <span class="math inline">\(\forall \alpha \in I, \beta \in J\)</span>, 均有 <span class="math display">\[ S_\beta \subseteq A_\alpha\]</span> 因此有 <span class="math display">\[ \bigcup_{\beta \in J}S_\beta \subseteq A_\alpha, \forall \alpha \in I\]</span> 因此我们所构造出现的<span class="math inline">\(\bigcup_{\beta \in J}S_\beta\)</span>确实是一个下界. 并且 <span class="math display">\[S_\gamma \subseteq \bigcup_{\beta \in J}S_\beta, \forall \gamma \in J\]</span> 这说明<span class="math inline">\(\bigcup_{\beta \in J}S_\beta\)</span>是下确界. <span class="math inline">\(\square\)</span></p>
+<div class="proof remark">
+<p><span class="proof-title"><em>Remark</em>. </span><br> 在证明确界原理2时, 可能有人会想到将<span class="math inline">\(\{A_\alpha| \alpha \in I\}\)</span>中所有元素取交，得到 <span class="math display">\[\bigcap_{\alpha \in I}A_\alpha\]</span> 就是下确界. 这样做是不行的, 甚至无法保证得到的集合是一个实数. 举例说明如下, 考虑实数集 <span class="math display">\[\{(-\infty,\frac{1}{n})|n \in \mathbb{Z}_+\}\]</span> 有下界<span class="math inline">\((-\infty,0)\)</span>. 但是其中所有元素的交集却是 <span class="math display">\[(-\infty,0]\]</span> 这显然不是一个实数, 因为集合中存在最大有理数0.</p>
 </div>
 
 
